@@ -56,3 +56,19 @@ def generate_commit_message(prompt):
     if not any(text.startswith(prefix) for prefix in ["feat:", "fix:", "docs:", "chore:", "refactor:"]):
         text = "feat: " + text
     return text
+
+# 5. ユーザー確認後にコミット
+def commit_with_message(commit_msg):
+    print("=== 生成されたコミットメッセージ ===")
+    print(commit_msg)
+    print("===============================")
+    yn = input("このコミットメッセージでコミットしますか？ (y/N): ").strip().lower()
+    if yn == "y":
+        p = subprocess.Popen(["git", "commit", "-F", "-"], stdin=subprocess.PIPE)
+        p.communicate(input=(commit_msg + "\n").encode("utf-8"))
+        if p.returncode == 0:
+            print("コミット完了。")
+        else:
+            print("コミット失敗。gitの状態を確認してください。")
+    else:
+        print("コミットキャンセル。")
