@@ -24,3 +24,25 @@ def get_staged_diff():
         return diff_bytes.decode("utf-8").strip()
     except subprocess.CalledProcessError:
         return ""
+
+# 3. モデルに送るプロンプト作成（1行コミット用）
+def make_prompt(diff_text, max_chars=2000):
+    if not diff_text:
+        return "No staged changes."
+
+    truncated = diff_text[:max_chars] if len(diff_text) > max_chars else diff_text
+
+    prompt = f"""
+以下は git のステージング状態の diff です。
+日本語でコミットメッセージを作成してください。
+
+条件:
+1) タイトルと本文を1行にまとめる
+2) Conventional Commits (feat:, fix:, docs:) スタイルを適用
+3) 最大100文字程度に要約
+4) 重要な内容のみ含む
+
+diff内容:
+{truncated}
+"""
+    return prompt
