@@ -25,7 +25,7 @@ def get_staged_diff():
     except subprocess.CalledProcessError:
         return ""
 
-# 3. モデルに送るプロンプト作成（1行コミット用）
+# 3. モデルに送るプロンプト作成（日本語、1行コミット用）
 def make_prompt(diff_text, max_chars=2000):
     if not diff_text:
         return "No staged changes."
@@ -33,8 +33,8 @@ def make_prompt(diff_text, max_chars=2000):
     truncated = diff_text[:max_chars] if len(diff_text) > max_chars else diff_text
 
     prompt = f"""
-以下は git のステージング状態の diff です。
-日本語でコミットメッセージを作成してください。
+以下は git staged 状態の diff です。
+コミットメッセージを日本語で作成してください。
 
 条件:
 1) タイトルと本文を1行にまとめる
