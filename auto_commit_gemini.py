@@ -72,3 +72,19 @@ def commit_with_message(commit_msg):
             print("コミット失敗。gitの状態を確認してください。")
     else:
         print("コミットキャンセル。")
+
+# 6. メイン
+def main():
+    diff_text = get_staged_diff()
+    if not diff_text:
+        print("ステージングされた変更がありません。まず git add を行ってください。")
+        return
+    prompt = make_prompt(diff_text)
+    commit_msg = generate_commit_message(prompt)
+    if not commit_msg:
+        print("モデルがコミットメッセージを生成できませんでした。")
+        return
+    commit_with_message(commit_msg)
+
+if __name__ == "__main__":
+    main()
