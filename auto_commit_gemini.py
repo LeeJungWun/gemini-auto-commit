@@ -46,3 +46,13 @@ diff内容:
 {truncated}
 """
     return prompt
+
+# 4. モデル呼び出し & 1行メッセージ生成
+def generate_commit_message(prompt):
+    resp = client.models.generate_content(model=MODEL_NAME, contents=prompt)
+    text = resp.text.strip().replace("\n", " ")  # 改行削除
+    text = text[:100]  # 最大100文字
+    # Conventional Commitsスタイルがなければ feat: を追加
+    if not any(text.startswith(prefix) for prefix in ["feat:", "fix:", "docs:", "chore:", "refactor:"]):
+        text = "feat: " + text
+    return text
