@@ -16,3 +16,11 @@ if not API_KEY:
 
 client = genai.Client(api_key=API_KEY)
 MODEL_NAME = "gemini-2.0-flash"  # 無料アカウント推奨
+
+# 2. ステージングされた変更(diff)の取得
+def get_staged_diff():
+    try:
+        diff_bytes = subprocess.check_output(["git", "diff", "--staged", "--unified=3"])
+        return diff_bytes.decode("utf-8").strip()
+    except subprocess.CalledProcessError:
+        return ""
